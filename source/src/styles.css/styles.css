@@ -1,0 +1,108 @@
+:root{
+  --cream:#f1e2ca;
+  --rust:#b0472a;
+  --panel:#17120f;
+  --ink:#f7f0e5;
+  --muted:#a99c8e;
+  --gold:#e0b07a;
+  --gold-deep:#c78f4e;
+  --line:rgba(247,240,229,.16);
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Inter Tight",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit;text-decoration:none}
+
+.page{position:relative;height:100vh;padding:4.6vh 4.4vw;overflow:hidden}
+
+/* rust sliver in the cream margin, right of the panel */
+.sliver{position:absolute;right:0;top:0;width:5px;height:11%;border-radius:0 0 3px 3px;
+  background:linear-gradient(180deg,#d05a2f,#b0472a 55%,#8d3520);z-index:8}
+
+.panel{position:relative;height:100%;border-radius:22px;overflow:hidden;
+  background:
+    radial-gradient(64% 58% at 74% 30%,rgba(122,84,54,.38),transparent 68%),
+    radial-gradient(120% 120% at 50% 45%,rgba(48,34,26,.35),transparent 70%),
+    linear-gradient(168deg,#1b1512 0%,#14100e 52%,#0f0c0a 100%);
+  box-shadow:0 40px 90px -50px rgba(60,30,10,.55);
+  display:grid;grid-template-rows:auto 1fr auto}
+.panel::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:22px;
+  box-shadow:inset 0 0 140px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,235,205,.05)}
+
+/* ---------- top bar ---------- */
+.topbar{position:relative;z-index:6;display:flex;align-items:center;padding:2.1vh 2.4vw;border-bottom:1px solid rgba(247,240,229,.07)}
+.mark{font-size:.86vw;letter-spacing:.34em;text-transform:uppercase;color:rgba(247,240,229,.9);white-space:nowrap}
+.mark b{color:var(--gold);font-weight:400;margin-right:.5em}
+.nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.9vw;font-size:.78vw;letter-spacing:.1em;color:rgba(247,240,229,.62);white-space:nowrap}
+.nav a:hover{color:rgba(247,240,229,.95)}
+.pill{display:inline-flex;align-items:center;gap:.5em;border-radius:999px;font-size:.8vw;letter-spacing:.04em;padding:.85em 1.4em;white-space:nowrap}
+.pill.outline{border:1px solid rgba(247,240,229,.26);color:rgba(247,240,229,.88);margin-left:auto}
+.pill.outline:hover{border-color:rgba(247,240,229,.5)}
+.pill.gold{background:linear-gradient(180deg,#eec38c,#dda86c);color:#241508;font-weight:500;
+  box-shadow:0 10px 26px -14px rgba(224,176,122,.9),inset 0 1px 0 rgba(255,255,255,.45)}
+.pill.ghost{border:1px solid rgba(247,240,229,.26);color:rgba(247,240,229,.9)}
+.pill.ghost:hover{border-color:rgba(247,240,229,.55)}
+
+/* ---------- body ---------- */
+.body{position:relative;display:grid;grid-template-columns:minmax(0,53%) minmax(0,47%);min-height:0}
+.left{position:relative;z-index:5;display:flex;flex-direction:column;padding:3.4vh 0 2.4vh 3.4vw;min-width:0}
+
+.eyebrow{display:inline-flex;align-items:center;gap:.55em;align-self:flex-start;
+  border:1px solid rgba(247,240,229,.2);border-radius:999px;padding:.62em 1.05em;
+  font-size:.72vw;letter-spacing:.13em;color:rgba(247,240,229,.72);white-space:nowrap}
+.eyebrow b{color:var(--gold);font-weight:400}
+
+h1{margin:2.4vh 0 0;font-family:var(--serif);font-weight:500;font-size:7.5vw;line-height:.86;letter-spacing:-.018em;color:#fbf6ee}
+h1 .l{display:block}
+h1 em{font-style:italic;font-weight:500;color:var(--gold);font-size:1.12em;letter-spacing:-.01em;margin-left:.04em}
+
+.lead{margin:3.2vh 0 0;max-width:23.5vw;font-size:1.02vw;line-height:1.58;color:rgba(247,240,229,.55)}
+.ctas{display:flex;align-items:center;gap:.7vw;margin-top:3vh}
+.ctas .pill{font-size:.88vw;padding:1.05em 1.7em}
+
+.stats{display:flex;align-items:flex-start;margin-top:5vh}
+.stat{padding-right:1.6vw}
+.stat+.stat{padding-left:1.6vw;border-left:1px solid rgba(247,240,229,.16)}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:2.65vw;line-height:1;letter-spacing:-.01em}
+.stat b i{font-style:normal;font-size:.62em;letter-spacing:.02em;color:rgba(247,240,229,.8);margin-left:.12em}
+.stat b s{text-decoration:none;font-size:.62em;color:var(--gold);margin-left:.12em}
+.stat span{display:block;margin-top:.55em;font-size:.68vw;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,240,229,.42)}
+
+/* ---------- bowl side ---------- */
+.right{position:relative;min-width:0}
+.bowl{position:absolute;left:-16%;top:16%;width:132%;height:52%}
+.bowl svg{width:100%;height:100%;overflow:visible}
+
+.chip{position:absolute;z-index:6;padding:.62em .8em;border-radius:9px;
+  background:rgba(22,17,14,.82);border:1px solid rgba(247,240,229,.14);
+  box-shadow:0 16px 34px -20px rgba(0,0,0,.9);backdrop-filter:blur(6px)}
+.chip em{display:flex;align-items:center;gap:.42em;font-style:normal;font-size:.74vw;letter-spacing:.04em;color:var(--gold)}
+.chip em s{width:3px;height:3px;border-radius:50%;background:var(--gold);text-decoration:none}
+.chip span{display:block;margin-top:.42em;font-size:.66vw;letter-spacing:.02em;color:rgba(247,240,229,.6);white-space:nowrap}
+.chip::before{content:"";position:absolute;height:1px;background:rgba(247,240,229,.28);top:50%}
+.chip.a{right:5%;top:26%}
+.chip.a::before{right:100%;width:2.6vw;margin-right:.4em}
+.chip.b{left:22%;top:62%}
+.chip.b::before{right:100%;width:3.4vw;margin-right:.4em}
+
+.scroll{position:absolute;right:2.4vw;bottom:6.4vh;z-index:6;display:flex;align-items:center;gap:.7vw;
+  font-size:.66vw;letter-spacing:.16em;text-transform:uppercase;color:rgba(247,240,229,.38)}
+.scroll i{display:block;width:2.6vw;height:1px;background:rgba(247,240,229,.28)}
+
+/* ---------- marquee ---------- */
+.marq{position:relative;z-index:7;overflow:hidden;border-top:1px solid rgba(247,240,229,.08);
+  background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,.38))}
+.track{display:flex;width:max-content;animation:slide 44s linear infinite;padding:.9vh 0}
+.track span{display:flex;align-items:center;font-family:var(--serif);font-style:italic;font-size:2.25vw;line-height:1.2;
+  color:var(--gold);white-space:nowrap;letter-spacing:.005em}
+.track span::after{content:"\2733";font-style:normal;font-size:.55em;color:rgba(224,176,122,.7);margin:0 .85em;position:relative;top:-.06em}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+@media (max-width:900px){
+  .panel{border-radius:14px}
+  h1{font-size:13vw}
+  .lead{max-width:60vw;font-size:2.6vw}
+  .nav{display:none}
+}
