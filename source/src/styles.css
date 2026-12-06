@@ -72,7 +72,7 @@ h1 em{font-style:italic;font-weight:500;color:var(--gold);font-size:1.12em;lette
 
 /* ---------- bowl side ---------- */
 .right{position:relative;min-width:0}
-.bowl{position:absolute;right:-3%;top:.6vh;width:min(60vw,96vh);z-index:1}
+.bowl{position:absolute;right:10.6%;top:7vh;width:min(48vw,76.8vh);z-index:1}
 .bowl img{width:100%;height:auto;display:block}
 .bowl-pool{position:absolute;left:14%;right:14%;top:83%;height:22%;border-radius:50%;z-index:-2;
   background:radial-gradient(50% 50% at 50% 50%,rgba(214,150,80,.26),rgba(176,112,56,.10) 52%,transparent 78%);
